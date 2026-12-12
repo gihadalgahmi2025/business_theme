@@ -62,3 +62,5 @@ Balanced,متوازن
 Ocean,المحيط
 Amethyst,الجمشت
 Graphite,الغرافيت
+"Cairo includes the locally hosted Arabic subset; Latin glyphs use an appropriate fallback.","يتضمن خط Cairo المجموعة العربية المستضافة محلياً؛ وتستخدم الأحرف اللاتينية خطاً بديلاً مناسباً."
+"Scales the Espresso text tokens; some components have fixed sizes.","يُغيّر مقاييس نصوص واجهة Espresso؛ بعض العناصر تحتفظ بأحجام ثابتة."

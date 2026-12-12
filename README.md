@@ -1,8 +1,8 @@
 # Business Theme for Frappe / ERPNext 16
 
-A Desk styling app adapted from [Business Theme for v15](https://github.com/gihadalgahmi2025/Business-Theme), source commit `edf61821fbb645cf09e88bcf4f3d26dea43f2e64`. Targets **Frappe Framework 16.62.0 and ERPNext 16.62.0**. Version `2.0.0a1` is a staging-quality v16 port, not a certified production release or a promise of exact v15 feature parity.
+A Desk styling app adapted from [Business Theme for v15](https://github.com/gihadalgahmi2025/Business-Theme), source commit `edf61821fbb645cf09e88bcf4f3d26dea43f2e64`. Targets **Frappe Framework 16.62.0+ and ERPNext 16.62.0+** (`>=16.62.0,<17.0.0`). Version `2.0.0` is the primary v16 release tag.
 
-**Fresh installations only:** the app and DocType retain the `business_theme` and `Workspace Theme` identities. Do not install alongside the v15 app; no migration of existing v15 themes, list preferences, or Property Setters is included. Back up first and test on a separate staging bench.
+**Fresh installations only:** the app and DocType retain the `business_theme` and `Workspace Theme` identities. Do not install alongside the v15 app; no migration of existing v15 themes, list preferences, or Property Setters is included. Back up first before installing or upgrading.
 
 ## Features
 
@@ -14,26 +14,41 @@ A Desk styling app adapted from [Business Theme for v15](https://github.com/giha
 - English/Arabic labels, direction synchronization and a user language action in the v16 sidebar settings. Switching saves the current user's language and reloads; it refuses while a form has unsaved changes.
 - Desktop List View: personal browser-local column widths, pointer drag, keyboard arrows (Shift for larger steps), Home and double-click reset, RTL-aware direction, accessible separator labels and focus. Settings are stored per browser origin, user and DocType; not shared across devices. This avoids modifying Frappe's shared List View Settings. Disabled for mobile and lists with scrolling disabled. Frappe controls which fields are selectable, its native limit, and other list behavior.
 
-## Installation on a separate staging bench
+## Installation
 
-These commands use the extracted checkout directly, not the upstream v15 GitHub repository. The source folder must remain in place for the editable installation. Replace the paths and site, and use your bench's environment and supported Node/Python versions. This manual registration approach was used for the disposable test bench; deployment conventions may differ on managed hosting.
+### Fresh installation (recommended, `v2.0.0`)
 
 ```bash
 cd ~/frappe-bench
-SITE=staging.example.com
-THEME_SRC=/absolute/path/to/extracted/business_theme
-# Confirm no existing app with the same name before continuing.
-test ! -e apps/business_theme || { echo 'business_theme already exists; stop'; exit 1; }
-ln -s "$THEME_SRC" apps/business_theme
-bench pip install -e apps/business_theme
-grep -qxF business_theme sites/apps.txt || echo business_theme >> sites/apps.txt
+SITE=your-site.example.com
+
+# Download the app at tag v2.0.0 (or omit --branch v2.0.0 to track main)
+bench get-app https://github.com/gihadalgahmi2025/business_theme --branch v2.0.0
+
+# Install on your site and build assets
 bench --site "$SITE" install-app business_theme
 bench --site "$SITE" migrate
 bench build --apps business_theme
 bench --site "$SITE" clear-cache
+bench restart
 ```
 
-Restart web/workers as appropriate to your bench, then hard-refresh Desk. `tinycss2` is a Python dependency installed with the package. A Git-hosted copy of this v16 checkout can instead be installed using the usual `bench get-app` workflow. The original reference URL points to the v15 app, **not** this port. The local `bench get-app --soft-link` path was not reliable in the tested bench, hence the explicit steps above.
+### Updating an existing local installation to `v2.0.0`
+
+```bash
+cd ~/frappe-bench
+SITE=your-site.example.com
+
+git -C apps/business_theme fetch --tags origin
+git -C apps/business_theme checkout v2.0.0
+bench pip install -e apps/business_theme
+bench --site "$SITE" migrate
+bench build --apps business_theme
+bench --site "$SITE" clear-cache
+bench restart
+```
+
+Restart web/workers as appropriate to your bench, then hard-refresh Desk. `tinycss2` is a Python dependency installed automatically with the package. Note: `https://github.com/gihadalgahmi2025/Business-Theme` is the upstream v15 repository, **not** this v16 app (`business_theme`).
 
 ## Use
 

@@ -1,0 +1,116 @@
+/* Cairo Arabic subset: SIL OFL 1.1; see fonts/Cairo-OFL.txt. */
+@font-face {
+  font-family: "Business Cairo";
+  src: url("/assets/business_theme/fonts/cairo-arabic-wght-normal.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-089F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC0-10EFF, U+1EE00-1EEFF;
+}
+/* Scope all presentation changes to a published theme or a local preview. */
+body.bt-desk {
+  --font-stack: var(--bt-font, "InterVariable", "Business Cairo", system-ui, sans-serif);
+  --text-tiny: calc(11px * var(--bt-type-scale));
+  --text-2xs: calc(11px * var(--bt-type-scale));
+  --text-xs: calc(12px * var(--bt-type-scale));
+  --text-sm: calc(13px * var(--bt-type-scale));
+  --text-base: calc(14px * var(--bt-type-scale));
+  --text-lg: calc(16px * var(--bt-type-scale));
+  --text-xl: calc(17px * var(--bt-type-scale));
+  --text-2xl: calc(18px * var(--bt-type-scale));
+  --text-3xl: calc(20px * var(--bt-type-scale));
+  --text-4xl: calc(24px * var(--bt-type-scale));
+  --text-5xl: calc(26px * var(--bt-type-scale));
+  --text-6xl: calc(28px * var(--bt-type-scale));
+  --text-p-2xs: calc(11px * var(--bt-type-scale));
+  --text-p-xs: calc(12px * var(--bt-type-scale));
+  --text-p-sm: calc(13px * var(--bt-type-scale));
+  --text-p-base: calc(14px * var(--bt-type-scale));
+  --text-p-lg: calc(16px * var(--bt-type-scale));
+  --text-p-xl: calc(17px * var(--bt-type-scale));
+  --text-p-2xl: calc(18px * var(--bt-type-scale));
+  --text-p-3xl: calc(20px * var(--bt-type-scale));
+  --text-p-4xl: calc(24px * var(--bt-type-scale));
+  --bt-soft: color-mix(in srgb, var(--bt-primary) 10%, var(--surface-base));
+  --bt-line: color-mix(in srgb, var(--bt-primary) 18%, var(--outline-gray-2));
+  font-family: var(--font-stack);
+}
+.bt-desk :is(.page-head .title-text, .modal-title, .widget-title) { font-family: var(--bt-heading-font, var(--font-stack)); }
+body.bt-desk :is(button, input, select, textarea) { font-family: inherit; }
+body.bt-desk:lang(ar) { line-height: 1.6; }
+body.bt-desk:lang(ar) :is(.widget-title, .sidebar-item-label, .title-text) { letter-spacing: normal; }
+
+/* The v16 shell uses .body-sidebar, not the v15 .desk-sidebar. */
+.bt-desk .body-sidebar {
+  background-color: var(--desk-sidebar-bg);
+  border-inline-end-color: var(--bt-line);
+}
+.bt-desk .body-sidebar .standard-sidebar-item .item-anchor {
+  min-block-size: var(--bt-sidebar-row);
+  block-size: auto;
+}
+.bt-desk .body-sidebar .standard-sidebar-item.active-sidebar .item-anchor {
+  border-inline-start: 3px solid var(--bt-primary);
+  background: var(--bt-soft);
+  font-weight: var(--font-weight-medium);
+}
+.bt-desk[data-bt-sidebar="Minimal"] .body-sidebar { border-inline-end: 1px solid var(--bt-line); }
+.bt-desk[data-bt-sidebar="Glassmorphism"] .body-sidebar {
+  background-image: linear-gradient(160deg, color-mix(in srgb, var(--bt-sidebar-tint) 16%, transparent), transparent 72%);
+}
+@supports (backdrop-filter: blur(12px)) {
+  .bt-desk[data-bt-sidebar="Glassmorphism"] .body-sidebar {
+    background-color: color-mix(in srgb, var(--desk-sidebar-bg) 90%, var(--bt-sidebar-tint));
+    backdrop-filter: blur(12px);
+  }
+}
+/* Preserve Frappe's width, scroll container, resize handle and mobile drawer. */
+@media (min-width: 768px) {
+  .bt-desk[data-bt-sidebar="Floating"] .body-sidebar {
+    border-inline-end: 1px solid var(--bt-line);
+    border-block-start: 3px solid var(--bt-sidebar-tint);
+    border-radius: 0 14px 14px 0;
+    box-shadow: var(--shadow-sm);
+  }
+  html[dir="rtl"] .bt-desk[data-bt-sidebar="Floating"] .body-sidebar { border-radius: 14px 0 0 14px; }
+  .bt-desk[data-bt-sidebar="Expanded"] .body-sidebar { background-color: var(--surface-gray-2); }
+}
+.bt-desk .btn.btn-primary { background-color: var(--bt-primary); color: var(--bt-on-primary); }
+.bt-desk .btn.btn-primary:active { background-color: var(--bt-primary) !important; color: var(--bt-on-primary) !important; }
+.bt-desk :is(button, a, .form-control, input, select, textarea):focus-visible {
+  outline: 2px solid var(--text-color);
+  outline-offset: 2px;
+}
+.bt-desk :is(.widget, .frappe-card) { border-radius: var(--bt-widget-radius); }
+.bt-desk .widget { padding-block: var(--bt-widget-padding); padding-inline: var(--bt-widget-padding); }
+.bt-desk .widget-group .widget-group-body { gap: var(--bt-dashboard-gap); }
+.bt-desk :is(.modal-content, .dropdown-menu) { border-color: var(--bt-line); }
+.bt-desk .list-row-container:hover { background-color: var(--surface-gray-2); }
+.bt-desk .page-head { border-block-end-color: var(--bt-line); }
+.bt-preview-bar {
+  position: fixed; inset-inline-end: 1rem; inset-block-end: 1rem; z-index: 1031;
+  display: flex; align-items: center; gap: .75rem; max-inline-size: calc(100% - 2rem);
+  padding: .5rem .875rem; border: 1px solid var(--border-color);
+  border-inline-start: 3px solid var(--bt-primary); border-radius: .75rem;
+  background: var(--fg-color); color: var(--text-color); box-shadow: var(--shadow-md);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bt-desk .body-sidebar, .bt-desk .body-sidebar > * { transition-duration: 0.01ms; }
+}
+@media print { .bt-preview-bar { display: none; } }
+
+/* Private browser-local list widths; native list settings remain untouched. */
+.bt-personal-columns .list-header-subject > .list-row-col { position: relative; }
+.bt-personal-columns .list-col-resize-handle { display: none; }
+.bt-column-resize { position: absolute; inset-block: 0; inset-inline-end: 0; width: 12px; cursor: col-resize; touch-action: none; z-index: 3; }
+.bt-column-resize::after { content: ""; position: absolute; inset-block: 3px; inset-inline-start: 5px; border-inline-start: 1px solid var(--border-color); }
+.bt-column-resize:hover::after, .bt-column-resize:focus-visible::after { border-inline-start: 2px solid var(--text-color); }
+.bt-column-resize:focus-visible { outline: 2px solid var(--text-color); outline-offset: -2px; }
+
+/* Frappe 16 Espresso primary buttons; keep red semantic actions and disabled state native. */
+.bt-desk .es-button[data-variant="solid"]:not([data-theme="red"]):not(:disabled) {
+  --bt-solid-bg: var(--bt-primary);
+  --bt-solid-bg-hover: var(--bt-primary);
+  --bt-solid-bg-active: var(--bt-primary);
+  --bt-solid-fg: var(--bt-on-primary);
+}
